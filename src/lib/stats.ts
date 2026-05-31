@@ -84,7 +84,7 @@ export function monthlySeries(clients: Client[]) {
 export function platformSeries(clients: Client[]) {
   return PLATFORMS.map((p) => ({
     name: p,
-    value: clients.filter((c) => c.platform === p).length,
+    value: clients.filter((c) => c.platforms.includes(p)).length,
   })).filter((x) => x.value > 0);
 }
 

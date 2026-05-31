@@ -26,7 +26,7 @@ export interface Client {
   company: string; // اسم الشركة
   contactName: string; // اسم المسؤول
   whatsapp: string; // رقم الواتساب
-  platform: Platform; // المنصة الإعلانية
+  platforms: Platform[]; // المنصات الإعلانية (واحدة أو أكثر)
   subscriptionStart: string; // تاريخ بدء الاشتراك (ISO) — يحدد يوم التحصيل
   monthlyFee: number; // الاشتراك الشهري
   payments: PaymentMap; // سجل الدفعات الشهرية

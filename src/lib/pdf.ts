@@ -18,7 +18,7 @@ export function exportClientsToPDF(clients: Client[], title = "تقرير الع
         <td>${i + 1}</td>
         <td>${esc(c.company)}</td>
         <td>${esc(c.contactName)}</td>
-        <td>${esc(c.platform)}</td>
+        <td>${esc(c.platforms.join("، "))}</td>
         <td>${esc(computePaymentStatus(c))}</td>
         <td>${formatDate(nextDueDate(c))}</td>
         <td>${formatMoney(c.monthlyFee)}</td>

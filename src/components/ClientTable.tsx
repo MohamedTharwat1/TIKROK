@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Pencil, Trash2, Wallet, CheckCircle2 } from "lucide-react";
 import { Client } from "@/lib/types";
-import { PaymentBadge, PlatformBadge, Money, WhatsAppIcon } from "./ui";
+import { PaymentBadge, PlatformBadges, Money, WhatsAppIcon } from "./ui";
 import { daysUntil, formatDate, formatNumber } from "@/lib/utils";
 import { useStore } from "@/lib/store";
 import {
@@ -92,7 +92,7 @@ export function ClientTable({
                     <p className="text-xs text-content-muted">{c.contactName}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <PlatformBadge value={c.platform} />
+                    <PlatformBadges values={c.platforms} />
                   </td>
                   <td className="px-4 py-3 font-semibold">
                     <Money value={c.monthlyFee} />

@@ -9,7 +9,6 @@ import {
   FileUp,
   FileText,
   Download,
-  RotateCcw,
 } from "lucide-react";
 import { Client } from "@/lib/types";
 import { useStore } from "@/lib/store";
@@ -31,7 +30,6 @@ export function ClientsManager() {
   const clients = useStore((s) => s.clients);
   const addClient = useStore((s) => s.addClient);
   const deleteClient = useStore((s) => s.deleteClient);
-  const resetDemo = useStore((s) => s.resetDemo);
   const hydrated = useHydrated();
   const focusId = useSearchParams().get("focus");
 
@@ -48,7 +46,8 @@ export function ClientsManager() {
     const q = query.trim().toLowerCase();
     return clients
       .filter((c) => {
-        if (platform && c.platform !== platform) return false;
+        if (platform && !c.platforms.includes(platform as Client["platforms"][number]))
+          return false;
         if (payment && computePaymentStatus(c) !== payment) return false;
         if (q) {
           const hay = `${c.company} ${c.contactName} ${c.whatsapp}`.toLowerCase();
@@ -178,15 +177,6 @@ export function ClientsManager() {
               مسح الفلاتر
             </button>
           )}
-          <button
-            className="btn-ghost mr-auto text-xs text-content-muted"
-            onClick={() => {
-              if (confirm("استعادة البيانات التجريبية؟ سيتم استبدال القائمة الحالية."))
-                resetDemo();
-            }}
-          >
-            <RotateCcw size={16} /> استعادة البيانات التجريبية
-          </button>
         </div>
       </div>
 

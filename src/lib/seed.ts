@@ -21,6 +21,7 @@ interface Spec {
   platform: Platform;
   startOffset: number; // أيام مضت منذ بدء الاشتراك
   monthlyFee: number; // الاشتراك الشهري
+  also?: Platform; // منصة ثانية (اختياري)
   pay: PayPattern;
   lastFollowOffset: number | null;
   nextFollowOffset: number | null;
@@ -28,7 +29,7 @@ interface Spec {
 }
 
 const specs: Spec[] = [
-  { company: "متجر نون للأزياء", contactName: "خالد العتيبي", phone: "+966501112233", platform: "TikTok", startOffset: -95, monthlyFee: 1500, pay: "paid", lastFollowOffset: -3, nextFollowOffset: 0, notes: "اشتراك شهري — أداء ممتاز على الفيديوهات القصيرة." },
+  { company: "متجر نون للأزياء", contactName: "خالد العتيبي", phone: "+966501112233", platform: "TikTok", also: "Meta", startOffset: -95, monthlyFee: 1500, pay: "paid", lastFollowOffset: -3, nextFollowOffset: 0, notes: "اشتراك شهري — أداء ممتاز على الفيديوهات القصيرة." },
   { company: "مطاعم الذواقة", contactName: "سارة المالكي", phone: "+966502223344", platform: "Meta", startOffset: -75, monthlyFee: 2000, pay: "partial", lastFollowOffset: -5, nextFollowOffset: 0, notes: "دفع نصف اشتراك الشهر الحالي، المتبقي قريباً." },
   { company: "عيادات الابتسامة", contactName: "د. أحمد فؤاد", phone: "+966503334455", platform: "Google", startOffset: -130, monthlyFee: 3000, pay: "late", lastFollowOffset: -10, nextFollowOffset: -2, notes: "متأخر شهرين في الدفع. يحتاج اتصال عاجل." },
   { company: "أكاديمية المهارات", contactName: "منى الزهراني", phone: "+966504445566", platform: "Meta", startOffset: -60, monthlyFee: 1200, pay: "paid", lastFollowOffset: -1, nextFollowOffset: 3, notes: "اشتراك منتظم منذ شهرين." },
@@ -37,7 +38,7 @@ const specs: Spec[] = [
   { company: "شركة الإمداد اللوجستي", contactName: "عبدالله الشهري", phone: "+966507778899", platform: "Meta", startOffset: -160, monthlyFee: 2500, pay: "paid", lastFollowOffset: -30, nextFollowOffset: 10, notes: "اشتراك طويل الأمد، تحصيل منتظم." },
   { company: "بوتيك أناقة", contactName: "لمياء الغامدي", phone: "+966508889900", platform: "Snapchat", startOffset: -12, monthlyFee: 500, pay: "new_unpaid", lastFollowOffset: -4, nextFollowOffset: 5, notes: "عميل جديد — بانتظار تحصيل أول شهر." },
   { company: "مركز اللياقة برو", contactName: "ماجد السبيعي", phone: "+966509990011", platform: "Meta", startOffset: -110, monthlyFee: 1800, pay: "late", lastFollowOffset: -6, nextFollowOffset: 1, notes: "اشتراك الشهر الحالي متأخر." },
-  { company: "متجر التقنية الذكية", contactName: "نواف الحربي", phone: "+966510001122", platform: "Google", startOffset: -10, monthlyFee: 3000, pay: "paid", lastFollowOffset: 0, nextFollowOffset: 14, notes: "أعلى اشتراك شهري." },
+  { company: "متجر التقنية الذكية", contactName: "نواف الحربي", phone: "+966510001122", platform: "Google", also: "Meta", startOffset: -10, monthlyFee: 3000, pay: "paid", lastFollowOffset: 0, nextFollowOffset: 14, notes: "أعلى اشتراك شهري." },
   { company: "حلويات الفرح", contactName: "هند العنزي", phone: "+966511112233", platform: "TikTok", startOffset: -150, monthlyFee: 1000, pay: "paid", lastFollowOffset: -25, nextFollowOffset: 6, notes: "اشتراك مستمر منذ خمسة أشهر." },
   { company: "عطور المسك", contactName: "بدر المطيري", phone: "+966512223344", platform: "Snapchat", startOffset: -88, monthlyFee: 1300, pay: "paid", lastFollowOffset: -2, nextFollowOffset: 2, notes: "نتائج مبيعات ممتازة في موسم الأعياد." },
   { company: "سيارات الخليج", contactName: "تركي الرشيدي", phone: "+966513334455", platform: "Meta", startOffset: -5, monthlyFee: 2800, pay: "new_unpaid", lastFollowOffset: -1, nextFollowOffset: 0, notes: "عميل جديد هذا الشهر — اشتراك معارض سيارات." },
@@ -86,7 +87,7 @@ export function buildSeedClients(): Client[] {
       company: s.company,
       contactName: s.contactName,
       whatsapp: s.phone,
-      platform: s.platform,
+      platforms: s.also ? [s.platform, s.also] : [s.platform],
       subscriptionStart,
       monthlyFee: s.monthlyFee,
       payments: {},

@@ -97,7 +97,7 @@ export default function ReportsPage() {
             </thead>
             <tbody>
               {platforms.map((p) => {
-                const list = data.filter((c) => c.platform === p.name);
+                const list = data.filter((c) => c.platforms.includes(p.name));
                 return (
                   <tr key={p.name} className="border-b border-surface-border/60 last:border-0">
                     <td className="px-3 py-2.5 font-semibold">{p.name}</td>

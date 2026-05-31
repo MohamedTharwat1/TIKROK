@@ -71,7 +71,7 @@ function bill(
     clientId: c.id,
     type,
     title,
-    description: `${c.company} — ${c.platform} · ${formatMoney(c.monthlyFee)}/شهر`,
+    description: `${c.company} — ${c.platforms.join("، ")} · ${formatMoney(c.monthlyFee)}/شهر`,
     severity,
     date: date ?? c.subscriptionStart,
   };

@@ -30,7 +30,6 @@ interface StoreState {
   updateSettings: (patch: Partial<Settings>) => void;
   dismissAlert: (id: string) => void;
   clearDismissed: () => void;
-  resetDemo: () => void;
 }
 
 export const useStore = create<StoreState>()(
@@ -102,19 +101,12 @@ export const useStore = create<StoreState>()(
         set((s) => ({ dismissedAlerts: [...s.dismissedAlerts, id] })),
 
       clearDismissed: () => set({ dismissedAlerts: [] }),
-
-      resetDemo: () =>
-        set({
-          clients: buildSeedClients(),
-          dismissedAlerts: [],
-          settings: defaultSettings,
-        }),
     }),
     {
       name: "ads-crm-store",
-      version: 2,
-      // الترقية من النموذج القديم (الباقات) إلى نموذج الاشتراك الشهري
+      version: 3,
       migrate: (persisted, fromVersion) => {
+        // الترقية من النموذج القديم (الباقات) → إعادة التهيئة
         if (fromVersion < 2) {
           return {
             clients: buildSeedClients(),
@@ -122,6 +114,16 @@ export const useStore = create<StoreState>()(
             dismissedAlerts: [],
             seeded: true,
           } as unknown as StoreState;
+        }
+        // 2 → 3: تحويل المنصة المفردة إلى قائمة منصات
+        const p = persisted as { clients?: Array<Record<string, unknown>> };
+        if (fromVersion < 3 && Array.isArray(p.clients)) {
+          p.clients = p.clients.map((c) => ({
+            ...c,
+            platforms: Array.isArray(c.platforms)
+              ? c.platforms
+              : [c.platform ?? "Meta"],
+          }));
         }
         return persisted as StoreState;
       },

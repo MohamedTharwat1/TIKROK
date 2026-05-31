@@ -29,7 +29,7 @@ export function exportClientsToExcel(clients: Client[]) {
     "اسم الشركة": c.company,
     "اسم المسؤول": c.contactName,
     واتساب: c.whatsapp,
-    المنصة: c.platform,
+    المنصة: c.platforms.join("، "),
     "تاريخ بدء الاشتراك": c.subscriptionStart,
     "الاشتراك الشهري": c.monthlyFee,
     "حالة الدفع": computePaymentStatus(c),
@@ -78,14 +78,18 @@ export async function importClientsFromExcel(
 
   return json.map((r) => {
     const get = (k: string) => String(r[k] ?? "").trim();
-    const platform = (platforms.find((p) => p === get("المنصة")) ??
-      "Meta") as Platform;
+    // المنصات: مفصولة بفاصلة عربية أو لاتينية أو "/"
+    const picked = get("المنصة")
+      .split(/[,،/]+/)
+      .map((s) => platforms.find((p) => p === s.trim()))
+      .filter(Boolean) as Platform[];
+    const clientPlatforms = picked.length ? picked : (["Meta"] as Platform[]);
     const whatsapp = get("واتساب");
     return {
       company: get("اسم الشركة") || "عميل بدون اسم",
       contactName: get("اسم المسؤول"),
       whatsapp,
-      platform,
+      platforms: clientPlatforms,
       subscriptionStart:
         get("تاريخ بدء الاشتراك") || new Date().toISOString().slice(0, 10),
       monthlyFee: Number(r["الاشتراك الشهري"]) || 0,

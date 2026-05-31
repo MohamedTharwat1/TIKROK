@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
-import { Client, MonthPayment, PayState } from "@/lib/types";
+import { Client, MonthPayment, PayState, Platform } from "@/lib/types";
 import { useStore } from "@/lib/store";
-import { PLATFORMS, uid, formatMoney } from "@/lib/utils";
+import { PLATFORMS, uid, formatMoney, cn } from "@/lib/utils";
 import { dueMonthKeys, dueDateForMonth, monthLabel } from "@/lib/billing";
+import { PlatformIcon } from "./ui";
 
 type Draft = Omit<Client, "id" | "createdAt">;
 
@@ -15,7 +16,7 @@ function emptyDraft(): Draft {
     company: "",
     contactName: "",
     whatsapp: "",
-    platform: "Meta",
+    platforms: ["Meta"],
     subscriptionStart: today,
     monthlyFee: 500,
     payments: {},
@@ -46,6 +47,20 @@ export function ClientForm({
 
   function set<K extends keyof Draft>(key: K, value: Draft[K]) {
     setD((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function togglePlatform(p: Platform) {
+    setD((prev) => {
+      const has = prev.platforms.includes(p);
+      // لا يُسمح بإزالة آخر منصة
+      if (has && prev.platforms.length === 1) return prev;
+      return {
+        ...prev,
+        platforms: has
+          ? prev.platforms.filter((x) => x !== p)
+          : [...prev.platforms, p],
+      };
+    });
   }
 
   function submit(e: React.FormEvent) {
@@ -121,12 +136,27 @@ export function ClientForm({
           <Field label="رقم الواتساب">
             <input dir="ltr" className="input text-right" value={d.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} />
           </Field>
-          <Field label="المنصة الإعلانية">
-            <select className="input" value={d.platform} onChange={(e) => set("platform", e.target.value as Client["platform"])}>
-              {PLATFORMS.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
+          <Field label="المنصات الإعلانية (اختر واحدة أو أكثر)" full>
+            <div className="flex flex-wrap gap-2">
+              {PLATFORMS.map((p) => {
+                const active = d.platforms.includes(p);
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => togglePlatform(p)}
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition",
+                      active
+                        ? "border-[color:var(--brand)] bg-brand-soft text-brand"
+                        : "border-surface-border bg-surface text-content-muted hover:bg-surface-muted"
+                    )}
+                  >
+                    <PlatformIcon value={p} /> {p}
+                  </button>
+                );
+              })}
+            </div>
           </Field>
           <Field label="تاريخ بدء الاشتراك (يحدد يوم التحصيل)">
             <input type="date" className="input" value={d.subscriptionStart} onChange={(e) => set("subscriptionStart", e.target.value)} />

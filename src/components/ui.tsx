@@ -118,6 +118,18 @@ export function PlatformBadge({ value }: { value: Platform }) {
   );
 }
 
+/** عرض منصة واحدة أو أكثر للعميل */
+export function PlatformBadges({ values }: { values: Platform[] }) {
+  if (!values?.length) return <span className="text-content-muted">—</span>;
+  return (
+    <span className="flex flex-wrap items-center gap-1">
+      {values.map((p) => (
+        <PlatformBadge key={p} value={p} />
+      ))}
+    </span>
+  );
+}
+
 export function PageHeader({
   title,
   subtitle,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Palette, Bell, Database, Image as ImageIcon, Download, Upload, RotateCcw } from "lucide-react";
+import { Palette, Bell, Database, Image as ImageIcon, Download, Upload } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useHydrated } from "@/lib/useHydrated";
 import { PageHeader } from "@/components/ui";
@@ -14,7 +14,6 @@ export default function SettingsPage() {
   const updateSettings = useStore((s) => s.updateSettings);
   const clients = useStore((s) => s.clients);
   const setClients = useStore((s) => s.setClients);
-  const resetDemo = useStore((s) => s.resetDemo);
   const hydrated = useHydrated();
   const logoRef = useRef<HTMLInputElement>(null);
   const backupRef = useRef<HTMLInputElement>(null);
@@ -170,15 +169,6 @@ export default function SettingsPage() {
               <Upload size={16} /> استعادة نسخة احتياطية
             </button>
             <input ref={backupRef} type="file" accept=".json" hidden onChange={importBackup} />
-            <button
-              className="btn-ghost text-rose-500"
-              onClick={() => {
-                if (confirm("استعادة البيانات التجريبية الأصلية؟ سيتم استبدال كل البيانات الحالية."))
-                  resetDemo();
-              }}
-            >
-              <RotateCcw size={16} /> استعادة البيانات التجريبية
-            </button>
           </div>
         </section>
       </div>
