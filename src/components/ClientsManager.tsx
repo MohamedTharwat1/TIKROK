@@ -19,7 +19,7 @@ import { ClientForm } from "./ClientForm";
 import { PaymentsModal } from "./PaymentsModal";
 import { PageHeader } from "./ui";
 import { PAYMENT_STATUSES, PLATFORMS } from "@/lib/utils";
-import { computePaymentStatus } from "@/lib/billing";
+import { computePaymentStatus, nextDueDate } from "@/lib/billing";
 import {
   exportClientsToExcel,
   importClientsFromExcel,
@@ -46,15 +46,20 @@ export function ClientsManager() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return clients.filter((c) => {
-      if (platform && c.platform !== platform) return false;
-      if (payment && computePaymentStatus(c) !== payment) return false;
-      if (q) {
-        const hay = `${c.company} ${c.contactName} ${c.whatsapp}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
+    return clients
+      .filter((c) => {
+        if (platform && c.platform !== platform) return false;
+        if (payment && computePaymentStatus(c) !== payment) return false;
+        if (q) {
+          const hay = `${c.company} ${c.contactName} ${c.whatsapp}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      // ترتيب حسب موعد التحصيل القادم: الأقدم/الأقرب أولاً
+      .sort((a, b) =>
+        (nextDueDate(a) ?? "9999-99-99").localeCompare(nextDueDate(b) ?? "9999-99-99")
+      );
   }, [clients, query, platform, payment]);
 
   async function onImport(e: React.ChangeEvent<HTMLInputElement>) {

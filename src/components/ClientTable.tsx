@@ -4,15 +4,33 @@ import { useEffect, useRef } from "react";
 import { Pencil, Trash2, Wallet, CheckCircle2 } from "lucide-react";
 import { Client } from "@/lib/types";
 import { PaymentBadge, PlatformBadge, Money, WhatsAppIcon } from "./ui";
-import { daysUntil, formatDate } from "@/lib/utils";
+import { daysUntil, formatDate, formatNumber } from "@/lib/utils";
 import { useStore } from "@/lib/store";
 import {
   computePaymentStatus,
   nextDueDate,
   overdueAmount,
   overdueCount,
+  daysOverdue,
   isMonthPaid,
 } from "@/lib/billing";
+
+/** صياغة عربية لعدد أيام التأخير */
+function lateLabel(n: number): string {
+  if (n === 1) return "متأخر منذ يوم";
+  if (n === 2) return "متأخر منذ يومين";
+  if (n <= 10) return `متأخر منذ ${formatNumber(n)} أيام`;
+  return `متأخر منذ ${formatNumber(n)} يوماً`;
+}
+
+/** صياغة عربية لحالة المتابعة (n = أيام منذ موعد المتابعة، 0 = اليوم) */
+function followLabel(n: number): string {
+  if (n === 0) return "متابعة مطلوبة اليوم";
+  if (n === 1) return "متابعة مطلوبة منذ يوم";
+  if (n === 2) return "متابعة مطلوبة منذ يومين";
+  if (n <= 10) return `متابعة مطلوبة منذ ${formatNumber(n)} أيام`;
+  return `متابعة مطلوبة منذ ${formatNumber(n)} يوماً`;
+}
 
 export function ClientTable({
   clients,
@@ -88,9 +106,14 @@ export function ClientTable({
                       </p>
                     )}
                     {overdue > 0 && (
-                      <p className="flex items-center gap-1 text-xs font-semibold text-rose-500">
-                        متأخر <Money value={overdueAmount(c)} />
-                      </p>
+                      <>
+                        <p className="flex items-center gap-1 text-xs font-semibold text-rose-500">
+                          <Money value={overdueAmount(c)} />
+                        </p>
+                        <p className="text-[11px] font-semibold text-rose-400">
+                          {lateLabel(daysOverdue(c))}
+                        </p>
+                      </>
                     )}
                   </td>
                   <td className="px-4 py-3">
@@ -114,9 +137,9 @@ export function ClientTable({
                   <td className="px-4 py-3">
                     <span>{formatDate(c.nextFollowUp)}</span>
                     {dNext !== null && dNext <= 0 && c.nextFollowUp && (
-                      <p className="text-xs font-semibold text-amber-500">
-                        {dNext === 0 ? "اليوم" : `متأخر ${Math.abs(dNext)} يوم`}
-                      </p>
+                      <span className="badge mt-1 bg-amber-500/15 text-amber-500">
+                        {followLabel(-dNext)}
+                      </span>
                     )}
                   </td>
                   <td className="px-4 py-3">

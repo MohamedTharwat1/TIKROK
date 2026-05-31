@@ -9,6 +9,7 @@ import { ClientTable } from "./ClientTable";
 import { ClientForm } from "./ClientForm";
 import { PaymentsModal } from "./PaymentsModal";
 import { PageHeader } from "./ui";
+import { nextDueDate } from "@/lib/billing";
 import { exportClientsToExcel } from "@/lib/excel";
 import { exportClientsToPDF } from "@/lib/pdf";
 
@@ -29,7 +30,15 @@ export function ClientListView({
   const [showForm, setShowForm] = useState(false);
   const [payClient, setPayClient] = useState<Client | null>(null);
 
-  const list = hydrated ? clients.filter(filter) : [];
+  const list = hydrated
+    ? clients
+        .filter(filter)
+        .sort((a, b) =>
+          (nextDueDate(a) ?? "9999-99-99").localeCompare(
+            nextDueDate(b) ?? "9999-99-99"
+          )
+        )
+    : [];
 
   return (
     <div>

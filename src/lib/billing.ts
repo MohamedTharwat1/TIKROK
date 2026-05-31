@@ -78,6 +78,17 @@ export function overdueCount(c: Client, ref: Date = new Date()): number {
   return overdueMonthKeys(c, ref).length;
 }
 
+/** عدد أيام التأخير منذ أقدم موعد تحصيل فات ولم يُدفع */
+export function daysOverdue(c: Client, ref: Date = new Date()): number {
+  const overdue = overdueMonthKeys(c, ref);
+  if (!overdue.length) return 0;
+  const due = new Date(dueDateForMonth(c, overdue[0]));
+  due.setHours(0, 0, 0, 0);
+  const today = new Date(ref);
+  today.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((today.getTime() - due.getTime()) / 86400000));
+}
+
 /** هل دُفع اشتراك الشهر الحالي بالكامل؟ */
 export function isMonthPaid(c: Client, ref: Date = new Date()): boolean {
   return getPayment(c, monthKey(ref)).status === "paid";

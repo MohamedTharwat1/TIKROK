@@ -26,16 +26,11 @@ export function isSameDay(a: string | null, b: string | null): boolean {
   return a.slice(0, 10) === b.slice(0, 10);
 }
 
-const arDate = new Intl.DateTimeFormat("ar-EG", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-});
-
+/** تنسيق التاريخ بالأرقام: d/m/yyyy (مثل 1/5/2026) */
 export function formatDate(iso: string | null): string {
   const d = parseDate(iso);
   if (!d) return "—";
-  return arDate.format(d);
+  return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
 }
 
 /**
