@@ -6,3 +6,6 @@ out
 *.log
 .DS_Store
 *.tsbuildinfo
+
+# أسرار السيرفر — لا تُرفع
+server/api/config.php

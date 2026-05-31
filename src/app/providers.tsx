@@ -12,6 +12,14 @@ function BrandApplier() {
   return null;
 }
 
+function AuthBootstrap() {
+  const initAuth = useStore((s) => s.initAuth);
+  useEffect(() => {
+    initAuth();
+  }, [initAuth]);
+  return null;
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
@@ -21,6 +29,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
     >
       <BrandApplier />
+      <AuthBootstrap />
       {children}
     </ThemeProvider>
   );

@@ -18,9 +18,11 @@ import {
   CheckCircle2,
   CircleDashed,
   Megaphone,
+  LogOut,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { NotificationBell } from "./NotificationBell";
+import { LoginScreen } from "./LoginScreen";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +47,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const logoText = useStore((s) => s.settings.logoText);
   const logoDataUrl = useStore((s) => s.settings.logoDataUrl);
+  const authed = useStore((s) => s.authed);
+  const booted = useStore((s) => s.booted);
+  const logout = useStore((s) => s.logout);
+
+  // قبل اكتمال فحص الجلسة: لا نعرض شيئاً لتفادي وميض الواجهة
+  if (!booted) return <div className="min-h-screen bg-surface-muted" />;
+
+  // بوابة الدخول
+  if (!authed) return <LoginScreen />;
 
   function NavLink({
     href,
@@ -153,6 +164,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="mr-auto flex items-center gap-2">
             <NotificationBell />
             <ThemeToggle />
+            <button
+              onClick={logout}
+              className="btn-ghost h-10 w-10 !px-0 text-rose-500"
+              title="تسجيل الخروج"
+              aria-label="تسجيل الخروج"
+            >
+              <LogOut size={18} />
+            </button>
           </div>
         </header>
 
