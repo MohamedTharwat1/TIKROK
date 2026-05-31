@@ -6,7 +6,8 @@
       "mcp__Claude_Preview__preview_start",
       "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 90; \"STATUS: $\\($r.StatusCode\\)  LENGTH: $\\($r.Content.Length\\)\" } catch { \"ERR: $\\($_.Exception.Message\\)\" })",
       "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 30; \"EXIT $LASTEXITCODE\")",
-      "WebFetch(domain:raw.githubusercontent.com)"
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "mcp__mcp-registry__list_connectors"
     ]
   }
 }
