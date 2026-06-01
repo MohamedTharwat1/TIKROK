@@ -7,5 +7,9 @@ out
 .DS_Store
 *.tsbuildinfo
 
-# أسرار السيرفر — لا تُرفع
+# أسرار السيرفر وحزم النشر — لا تُرفع
 server/api/config.php
+deploy.zip
+deploy_pkg/
+site.zip
+full.zip
