@@ -55,6 +55,25 @@ export default function SettingsPage() {
     reader.readAsText(file);
   }
 
+  async function toggleDesktop(v: boolean) {
+    if (v) {
+      if (typeof window === "undefined" || !("Notification" in window)) {
+        alert("متصفحك لا يدعم إشعارات سطح المكتب");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") {
+        alert("لم يُمنح إذن الإشعارات. فعّله من إعدادات الموقع في المتصفح ثم أعد المحاولة.");
+        updateSettings({ desktopNotifications: false });
+        return;
+      }
+      new Notification("تم تفعيل الإشعارات ✅", {
+        body: "ستصلك تنبيهات بما يحتاج اهتمامك (متابعات، تحصيلات، متأخرات).",
+      });
+    }
+    updateSettings({ desktopNotifications: v });
+  }
+
   if (!hydrated) return <PageHeader title="الإعدادات" subtitle="جارٍ التحميل..." />;
 
   return (
@@ -147,6 +166,12 @@ export default function SettingsPage() {
             desc="إشعار عند وجود دفعة متأخرة أو غير محصّلة"
             value={settings.notifyPayments}
             onChange={(v) => updateSettings({ notifyPayments: v })}
+          />
+          <Toggle
+            label="إشعارات المتصفح (سطح المكتب)"
+            desc="ملخّص يومي بما يحتاج اهتمامك عند فتح النظام وأثناء عمله"
+            value={settings.desktopNotifications}
+            onChange={toggleDesktop}
           />
         </section>
 

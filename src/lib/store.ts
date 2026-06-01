@@ -20,6 +20,7 @@ const defaultSettings: Settings = {
   notifyFollowUps: true,
   notifyPackages: true,
   notifyPayments: true,
+  desktopNotifications: false,
 };
 
 interface StoreState {

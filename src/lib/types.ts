@@ -62,4 +62,5 @@ export interface Settings {
   notifyFollowUps: boolean;
   notifyPackages: boolean;
   notifyPayments: boolean;
+  desktopNotifications: boolean; // إشعارات المتصفح/سطح المكتب
 }

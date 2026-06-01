@@ -23,6 +23,7 @@ import {
 import { ThemeToggle } from "./ThemeToggle";
 import { NotificationBell } from "./NotificationBell";
 import { LoginScreen } from "./LoginScreen";
+import { DesktopNotifier } from "./DesktopNotifier";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -86,6 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
+      <DesktopNotifier />
       {/* خلفية للجوال */}
       {open && (
         <div
